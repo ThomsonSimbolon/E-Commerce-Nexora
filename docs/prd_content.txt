@@ -1,0 +1,586 @@
+﻿Total pages: 15
+--- PAGE 1 ---
+ 
+PRODUCT REQUIREMENTS DOCUMENT  
+ 
+& TECHNICAL BLUEPRINT  
+ 
+E-Commerce Fullstack Platform  
+ 
+End-to-End Marketplace with Real Business Logic  
+ 
+Version 1.0  |  24 Agustus 2026  
+Disusun oleh: Thomson ΓÇö Full-Stack Developer  
+  
+
+--- PAGE 2 ---
+Daftar Isi  
+Daftar Isi  ................................ ................................ ................................ ................................ ..............................  2 
+1. Ringkasan Produk (Overview) ................................ ................................ ................................ ...........................  4 
+1.1 Tujuan (Goals)  ................................ ................................ ................................ ................................ ............  4 
+1.2 Target Pengguna  ................................ ................................ ................................ ................................ ........  4 
+1.3 Metrik Keberhasilan (Success Metrics)  ................................ ................................ ................................ .......  4 
+2. Ruang Lingkup (Scope)  ................................ ................................ ................................ ................................ ..... 4 
+2.1 In -Scope  ................................ ................................ ................................ ................................ .....................  4 
+2.2 Out -of-Scope (Fase 1)  ................................ ................................ ................................ ................................ . 5 
+3. Role & Hak Akses  ................................ ................................ ................................ ................................ .............  5 
+4. Functional Requirements ΓÇö Customer  ................................ ................................ ................................ .............  5 
+4.1 Register & Login  ................................ ................................ ................................ ................................ .........  5 
+4.2 Product Browsing, Category, Search & Filter ................................ ................................ ...............................  5 
+4.3 C art & Wishlist  ................................ ................................ ................................ ................................ ...........  6 
+4.4 Checkout  ................................ ................................ ................................ ................................ ....................  6 
+4.5 Order History  ................................ ................................ ................................ ................................ .............  6 
+4.6 Review & Rating  ................................ ................................ ................................ ................................ .........  6 
+5. Functional Requirements ΓÇö Admin  ................................ ................................ ................................ ..................  6 
+5.1 Product Management  ................................ ................................ ................................ ................................  6 
+5.2 Inventory / Stock Managemen t ................................ ................................ ................................ ..................  7 
+5.3 Category Management  ................................ ................................ ................................ ...............................  7 
+5.4 Order Management  ................................ ................................ ................................ ................................ ... 7 
+5.5 Customer Management  ................................ ................................ ................................ .............................  7 
+5.6 Sales Dashboard  ................................ ................................ ................................ ................................ .........  7 
+6. Business Logic Kompleks (Fitur Tambahan)  ................................ ................................ ................................ ...... 7 
+6.1 Stock  Reservation ................................ ................................ ................................ ................................ .......  7 
+6.2 Coupon / Voucher  ................................ ................................ ................................ ................................ ...... 8 
+6.3 Shipping Calculation  ................................ ................................ ................................ ................................ ... 8 
+6.4 Payment Gateway Sandbox  ................................ ................................ ................................ ........................  8 
+6.5 Order Status (State Machine)  ................................ ................................ ................................ .....................  8 
+6.6 Invoice PDF  ................................ ................................ ................................ ................................ ................  8 
+6.7 Email Notification  ................................ ................................ ................................ ................................ .......  9 
+7. Non -Functional Requirements  ................................ ................................ ................................ .........................  9 
+8. Blueprint Teknis ΓÇö Arsitektur & Tech Stack ................................ ................................ ................................ ...... 9 
+8.1 Tech Stack  ................................ ................................ ................................ ................................ ..................  9 
+8.2 Arsitektur Sistem (High Level)  ................................ ................................ ................................ ..................  10 
+
+--- PAGE 3 ---
+8.3 Modul Backend (Domain -Driven Folder Structure)  ................................ ................................ ...................  10 
+9. Skema Database (ERD Ringkas)  ................................ ................................ ................................ ......................  10 
+9.1 Entitas Utama  ................................ ................................ ................................ ................................ ..........  10 
+9.2 Catatan Desain Data Penting  ................................ ................................ ................................ ....................  11 
+10. Ringkasan A PI Endpoints  ................................ ................................ ................................ ..............................  11 
+10.1 Public / Customer  ................................ ................................ ................................ ................................ ... 11 
+10.2 Admin  ................................ ................................ ................................ ................................ ....................  12 
+11. Roadmap Pengembangan  ................................ ................................ ................................ ............................  12 
+12. Risiko & Asumsi ................................ ................................ ................................ ................................ ............  12 
+12.1 Risiko  ................................ ................................ ................................ ................................ .....................  12 
+12.2 Asumsi  ................................ ................................ ................................ ................................ ...................  12 
+13. Strategi Pengujian (Testing Strategy)  ................................ ................................ ................................ ............  13 
+13.1 Unit T esting  ................................ ................................ ................................ ................................ ............  13 
+13.2 Integration Testing  ................................ ................................ ................................ ................................ . 13 
+13.3 Concurrency & Load Testing  ................................ ................................ ................................ ...................  13 
+13.4 Acceptance Testing  ................................ ................................ ................................ ................................  13 
+14. Alur Refund & Pembatalan Detail  ................................ ................................ ................................ .................  13 
+14.1 Jenis Pembatalan  ................................ ................................ ................................ ................................ ... 13 
+14.2 Alur Refund  ................................ ................................ ................................ ................................ ............  13 
+15. Penanganan Konkurensi pada Kupon  ................................ ................................ ................................ ...........  14 
+16. Tambahan Operasional (Konfigurasi, Rate Limiting, API Versioning)  ................................ .............................  14 
+16.1 Environment & Configuratio n Management  ................................ ................................ ...........................  14 
+16.2 Rate Limiting (Detail)  ................................ ................................ ................................ ..............................  14 
+16.3 API Versioning  ................................ ................................ ................................ ................................ ........  14 
+16.4 Job Retry Policy  ................................ ................................ ................................ ................................ ...... 15 
+17. Contoh Acceptance Criteria per Fitur Utama  ................................ ................................ ................................  15 
+Stock Reservation  ................................ ................................ ................................ ................................ ..........  15 
+Coupon Validation  ................................ ................................ ................................ ................................ .........  15 
+Order State Machine  ................................ ................................ ................................ ................................ ...... 15 
+Invoice PDF  ................................ ................................ ................................ ................................ ....................  15 
+ 
+  
+
+--- PAGE 4 ---
+1. Ringkasan Produk (Overview)  
+Aplikasi ini adalah platform e -commerce fullstack yang dirancang bukan sekadar sebagai katalog produk statis, 
+melainkan sistem transaksi end -to-end yang meniru alur bisnis marketplace nyata. Fokus utama proyek ini 
+adalah menu njukkan kemampuan menangani business logic kompleks ΓÇö reservasi stok, kupon/voucher, 
+kalkulasi ongkos kirim, integrasi payment gateway sandbox, state machine status pesanan, generate invoice 
+PDF, dan notifikasi email otomatis ΓÇö bukan hanya operasi CRUD sed erhana.  
+Aplikasi terdiri dari dua sisi utama: Customer Storefront (untuk pembeli) dan Admin Dashboard (untuk pengelola 
+toko), yang berjalan di atas satu backend API yang sama dengan pemisahan hak akses berbasis role.  
+1.1 Tujuan (Goals)  
+ΓÇó Membangun sistem e -commerce yang mendemonstrasikan alur transaksi nyata dari browsing hingga 
+pembayaran dan pengiriman.  
+ΓÇó Menerapkan business logic kompleks: reservasi stok agar tidak terjadi overselling, sistem kupon dengan 
+berbagai aturan, kalkulasi ongkir dinamis, dan integr asi payment gateway.  
+ΓÇó Menyediakan dashboard admin yang informatif untuk pengelolaan produk, stok, pesanan, pelanggan, dan 
+analitik penjualan.  
+ΓÇó Menghasilkan dokumen invoice otomatis (PDF) dan notifikasi email pada setiap perubahan status transaksi 
+penting.  
+ΓÇó Menjadi portfolio piece yang menunjukkan penguasaan arsitektur sistem, bukan sekadar implementasi UI.  
+1.2 Target Pengguna  
+Role Deskripsi  Kebutuhan Utama  
+Customer  Pengunjung yang mendaftar dan berbelanja 
+di platform  Cari produk, checkout mudah, 
+tracking pe sanan  
+Admin / Store Owner  Pengelola toko yang mengurus produk & 
+pesanan  Kontrol stok, kelola pesanan, lihat 
+performa penjualan  
+Guest  Pengunjung belum login  Browsing produk, lihat detail, 
+wishlist/cart tersimpan sementara  
+1.3 Metrik Keberhasilan (Success Metrics)  
+ΓÇó Checkout flow dapat menangani race condition stok tanpa terjadi overselling (stock reservation teruji).  
+ΓÇó Waktu proses order dari 'pending' hingga 'paid' terekam akurat melalui webhook payment sandbox.  
+ΓÇó Invoice PDF ter -generate otomatis dan dapat diunduh dalam <3 detik setelah pembayaran dikonfirmasi.  
+ΓÇó Email notifikasi terkirim pada setiap transisi status order penting (order placed, paid, shipped, delivered, 
+cancelled).  
+ΓÇó Admin dashboard menampilkan ringkas an penjualan (revenue, order count, top products) secara real -time 
+/ near real -time.  
+2. Ruang Lingkup (Scope)  
+2.1 In -Scope  
+ΓÇó Autentikasi customer (register, login, JWT -based session, refresh token).  
+ΓÇó Katalog produk dengan kategori, pencarian, dan filter (harg a, kategori, rating, ketersediaan stok).  
+
+--- PAGE 5 ---
+ΓÇó Keranjang belanja (cart) dan wishlist yang persisten per user.  
+ΓÇó Checkout multi -step: pilih alamat, pilih ekspedisi, terapkan kupon, pilih metode pembayaran.  
+ΓÇó Riwayat pesanan customer beserta detail dan status real -time. 
+ΓÇó Review & rating produk (hanya untuk produk yang sudah dibeli / verified purchase).  
+ΓÇó Admin panel: manajemen produk, kategori, inventori/stok, pesanan, pelanggan, dan dashboard penjualan.  
+ΓÇó Stock reservation saat checkout untuk mencegah overselling.  
+ΓÇó Sistem kupon/voucher (persentase, nominal tetap, minimum belanja, kuota, masa berlaku).  
+ΓÇó Kalkulasi ongkos kirim dinamis berdasarkan berat, jarak/kota tujuan, dan kurir.  
+ΓÇó Integrasi payment gateway dalam mode sandbox (contoh: Midtrans/Xendit sandbox).  
+ΓÇó Order st atus lifecycle lengkap dengan audit trail perubahan status.  
+ΓÇó Generate invoice dalam format PDF.  
+ΓÇó Notifikasi email transaksional (welcome, order confirmation, payment success, shipping update).  
+2.2 Out -of-Scope (Fase 1)  
+ΓÇó Multi -vendor / marketplace dengan banya k seller (hanya single -store).  
+ΓÇó Aplikasi mobile native (fokus web responsive).  
+ΓÇó Live chat customer service.  
+ΓÇó Rekomendasi produk berbasis AI/ML.  
+ΓÇó Integrasi payment gateway mode production (hanya sandbox untuk keperluan demo/portfolio).  
+3. Role & Hak Akses  
+Modul  Guest  Customer  Admin  
+Lihat produk & search  Γ£ö Γ£ö Γ£ö 
+Cart & Wishlist  Γ£ö (local/session)  Γ£ö (persisten)  - 
+Checkout & Order  Γ£ÿ (wajib login)  Γ£ö - 
+Review & Rating  Γ£ÿ Γ£ö (verified purchase)  - 
+Kelola Produk/Kategori/Stok  Γ£ÿ Γ£ÿ Γ£ö 
+Kelola Pesanan (update status)  Γ£ÿ Γ£ÿ Γ£ö 
+Kelola Pelanggan  Γ£ÿ Γ£ÿ Γ£ö 
+Sales Dashboard & Report  Γ£ÿ Γ£ÿ Γ£ö 
+Kelola Kupon  Γ£ÿ Γ£ÿ Γ£ö 
+4. Functional Requirements ΓÇö Customer  
+4.1 Register & Login  
+ΓÇó Register menggunakan email + password (hash dengan bcrypt) dan opsional nomor telepon.  
+ΓÇó Login menghasilkan access token (JWT, short -lived) dan refresh token (long -lived, httpOnly cookie).  
+ΓÇó Verifikasi email saat register (kirim link aktivasi via email service).  
+ΓÇó Fitur lupa password / reset password via email token.  
+ΓÇó Validasi input di sisi backend  (email format, password strength) menggunakan middleware validasi.  
+4.2 Product Browsing, Category, Search & Filter  
+
+--- PAGE 6 ---
+ΓÇó Listing produk dengan pagination (infinite scroll atau page -based).  
+ΓÇó Halaman detail produk: gambar (multi -image), deskripsi, harga, varian (u kuran/warna jika ada), stok 
+tersedia, rating rata -rata, dan daftar review.  
+ΓÇó Kategori bertingkat (parent -child category) dengan breadcrumb navigasi.  
+ΓÇó Pencarian full -text pada nama & deskripsi produk (index pada kolom pencarian).  
+ΓÇó Filter kombinasi: rentang harg a, kategori, rating minimum, status stok (ready/habis), sort (terlaris, 
+termurah, termahal, terbaru).  
+4.3 Cart & Wishlist  
+ΓÇó Cart tersimpan per user (di database) dan digabung otomatis saat guest cart login (cart merge).  
+ΓÇó Update quantity, hapus item, dan validasi stok real -time saat item ditambahkan/diubah di cart.  
+ΓÇó Wishlist terpisah dari cart; item wishlist dapat dipindah langsung ke cart.  
+4.4 Checkout  
+1. Review cart & pilih item yang akan dibeli (partial checkout dari cart).  
+2. Pilih/tambah alamat pengiriman.  
+3. Sistem melakukan reservasi stok sementara (lihat bagian 6.1) untuk item yang di -checkout.  
+4. Pilih kurir & layanan pengiriman; sistem menghitung ongkir otomatis (lihat 6.3).  
+5. Input/terapkan kode kupon jika ada, sistem validasi &  hitung ulang total (lihat 6.2).  
+6. Ringkasan total: subtotal, diskon, ongkir, pajak (jika berlaku), grand total.  
+7. Pilih metode pembayaran melalui payment gateway sandbox ΓåÆ redirect/snap ke halaman pembayaran.  
+8. Setelah pembayaran, sistem menerima callback/webho ok dan mengonfirmasi order.  
+4.5 Order History  
+ΓÇó Daftar pesanan dengan filter status (semua, menunggu pembayaran, diproses, dikirim, selesai, dibatalkan).  
+ΓÇó Detail pesanan: item, alamat, kurir, riwayat status (timeline), dan tombol unduh invoice PDF.  
+ΓÇó Aksi customer: batalkan pesanan (jika masih pending/belum dibayar), konfirmasi barang diterima, ajukan 
+review setelah status 'delivered'.  
+4.6 Review & Rating  
+ΓÇó Hanya customer dengan status order 'delivered' pada produk terkait yang dapat memberi review (veri fied 
+purchase).  
+ΓÇó Review terdiri dari rating (1 ΓÇô5) dan komentar teks, opsional lampiran foto.  
+ΓÇó Rata -rata rating produk dihitung ulang (recalculated) setiap ada review baru ΓÇö dapat menggunakan 
+pendekatan agregasi tersimpan (denormalized) demi performa.  
+5. Func tional Requirements ΓÇö Admin  
+5.1 Product Management  
+ΓÇó CRUD produk lengkap: nama, deskripsi, harga, berat (untuk kalkulasi ongkir), kategori, gambar multi -
+upload, varian, status aktif/nonaktif.  
+ΓÇó Bulk action: import produk via CSV/Excel, update status massal.  
+
+--- PAGE 7 ---
+ΓÇó SEO-friendly slug otomatis dari nama produk.  
+5.2 Inventory / Stock Management  
+ΓÇó Tracking stok per produk/varian dengan riwayat perubahan (stock ledger/log): penambahan, pengurangan, 
+reservasi, rilis reservasi.  
+ΓÇó Notifikasi/alert saat stok mendekati batas minimum  (low stock threshold).  
+ΓÇó Penyesuaian stok manual (stock opname) dengan catatan alasan perubahan.  
+5.3 Category Management  
+ΓÇó CRUD kategori dengan dukungan struktur hierarkis (parent -child).  
+ΓÇó Reorder kategori (drag -and-drop urutan tampil) dan toggle tampil/sembunyi.  
+5.4 Order Management  
+ΓÇó Daftar seluruh pesanan dengan filter (status, tanggal, customer, metode pembayaran).  
+ΓÇó Update status pesanan mengikuti state machine yang valid (lihat bagian 6.5) . 
+ΓÇó Input nomor resi (tracking number) saat status berubah menjadi 'shipped'.  
+ΓÇó Proses refund/pembatalan dengan pengembalian stok otomatis.  
+5.5 Customer Management  
+ΓÇó Daftar customer dengan riwayat transaksi & total belanja (customer lifetime value).  
+ΓÇó Admin dapat menonaktifkan/blokir akun customer bermasalah.  
+5.6 Sales Dashboard  
+ΓÇó Ringkasan KPI: total revenue, jumlah order, rata -rata nilai order (AOV), produk terlaris.  
+ΓÇó Grafik penjualan berdasarkan rentang waktu (harian/mingguan/bulanan).  
+ΓÇó Laporan performa kupon (jumla h pemakaian, total diskon diberikan).  
+ΓÇó Export laporan ke Excel/PDF.  
+6. Business Logic Kompleks (Fitur Tambahan)  
+Bagian ini adalah inti pembeda proyek dari sekadar CRUD sederhana. Setiap sub -bagian menjelaskan aturan 
+bisnis dan pertimbangan teknis implementa sinya.  
+6.1 Stock Reservation  
+Mencegah overselling ketika banyak customer checkout produk yang sama secara bersamaan.  
+ΓÇó Saat customer memulai checkout, sistem membuat 'reservation' terhadap stok item selama jangka waktu 
+tertentu (misal 15 menit) menggunakan m ekanisme atomic decrement (transaction + row -level lock, 
+contoh: SELECT ... FOR UPDATE di PostgreSQL) untuk mencegah race condition.  
+ΓÇó Jika pembayaran berhasil dalam batas waktu, reservasi dikonversi menjadi pengurangan stok permanen.  
+ΓÇó Jika waktu reservasi ha bis (expired) atau checkout dibatalkan, stok otomatis dikembalikan (release) melalui 
+scheduled job/cron atau queue delayed task.  
+ΓÇó State stok dipisah menjadi: stock_available, stock_reserved, dan stock_sold, sehingga jumlah stok tampil 
+tetap akurat bagi cust omer lain.  
+
+--- PAGE 8 ---
+6.2 Coupon / Voucher  
+ΓÇó Tipe kupon: potongan persentase (%), potongan nominal tetap (Rp), atau gratis ongkir.  
+ΓÇó Aturan: minimum belanja, kuota total penggunaan, kuota per user, tanggal mulai & kadaluarsa, berlaku 
+untuk kategori/produk tertentu (opsional).  
+ΓÇó Validasi kupon dilakukan di backend saat checkout (bukan hanya di frontend) untuk mencegah manipulasi 
+harga.  
+ΓÇó Pencatatan histori penggunaan kupon per order untuk keperluan laporan admin.  
+6.3 Shipping Calculation  
+ΓÇó Kalkulasi ongkir dinamis berdasarkan total berat paket, kota/wilayah tujuan, dan pilihan kurir/layanan 
+(reguler, express).  
+ΓÇó Integrasi dengan API ongkir pihak ketiga (contoh: RajaOngkir) atau tabel tarif kustom sebagai fallback/mode 
+sandbox.  
+ΓÇó Estimasi waktu pengiriman ditampilkan bersama biaya sebelum customer memilih layanan.  
+6.4 Payment Gateway Sandbox  
+ΓÇó Integrasi dengan payment gateway mode sandbox (contoh: Midt rans Snap Sandbox atau Xendit Test Mode) 
+yang mendukung metode transfer bank virtual account, e -wallet, dan kartu kredit simulasi.  
+ΓÇó Backend membuat transaksi pembayaran dan menerima notifikasi hasil pembayaran melalui 
+webhook/callback yang divalidasi signature -nya untuk keamanan.  
+ΓÇó Idempotency pada handler webhook agar notifikasi duplikat tidak memproses order dua kali.  
+6.5 Order Status (State Machine)  
+Status pesanan mengikuti alur transisi yang ketat agar tidak terjadi perubahan status yang tidak valid (misal dari 
+'delivered' balik ke 'pending').  
+Status  Deskripsi  Transisi Berikutnya yang Valid  
+pending_payment  Order dibuat, menunggu pembayaran, stok 
+direservasi  paid, cancelled, expired  
+expired  Batas waktu pembayaran habis, stok dirilis otomatis  - 
+paid Pembayaran terkonfirmasi via webhook, stok 
+dikurangi permanen  processing, cancelled  
+processing  Admin memproses & menyiapkan barang  shipped, cancelled  
+shipped  Barang dikirim, nomor resi tersedia  delivered  
+delivered  Barang diterima customer (konfirmasi 
+manual/otomatis)  completed  
+completed  Order selesai, review dapat diajukan  - 
+cancelled  Dibatalkan oleh customer/admin, stok dirilis/refund 
+diproses  - 
+Setiap perubahan status dicatat pada tabel order_status_history untuk audit trail dan ditampilkan sebagai 
+timeline di halaman detail pesanan customer.  
+6.6 Invoice PDF  
+ΓÇó Invoice PDF ter -generate otomatis saat status order menjadi 'paid', berisi: detail toko, data pembeli, rincian 
+item, subtotal, diskon, ongkir, total, dan metode pembayaran.  
+ΓÇó File disimpan di storage (lokal/Object Storage seperti GCS/S3) dan dapat diunduh be rulang kali dari 
+halaman order history.  
+
+--- PAGE 9 ---
+ΓÇó Menggunakan library PDF generation di backend (contoh: pdfkit atau puppeteer untuk render HTML -to-
+PDF).  
+6.7 Email Notification  
+ΓÇó Notifikasi email transaksional dikirim melalui email service (contoh: Nodemailer + SMTP, atau layanan 
+seperti SendGrid/Mailgun): welcome/verifikasi akun, konfirmasi order dibuat, pembayaran berhasil, 
+pesanan dikirim (beserta nomor resi), dan pesanan dibatalkan.  
+ΓÇó Pengiriman email dilakukan secara asynchronous melalui job queue (contoh: Bull/Bull MQ dengan Redis) 
+agar tidak memblokir response API utama.  
+ΓÇó Template email menggunakan HTML template engine yang konsisten dengan branding aplikasi.  
+7. Non -Functional Requirements  
+Aspek  Requirement  
+Performance  Response time API < 500ms untuk operasi umum; katalog produk mendukung 
+pagination & index database.  
+Scalability  Arsitektur backend modular (service layer terpisah) agar mudah di -scale 
+horizontal.  
+Security  Password hashing (bcrypt), JWT dengan refresh token rotation, validasi input di 
+server, rate limiting pada endpoint auth & checkout.  
+Reliability  Transaksi database (ACID) pada proses checkout & stock reservation; webhook 
+idempotent.  
+Availability  Uptime target 99% untuk keperluan demo; graceful error handling di setiap 
+layer.  
+Maintainability  Kode terstruktur dengan layered architecture (controller -service -repository), 
+TypeScript untuk type safety.  
+Observability  Logging terstruktur (request, error, payment webhook) untuk kebutuhan 
+debugging.  
+8. Blueprint Teknis ΓÇö Arsitektur & Tech Stack  
+8.1 Tech Stack  
+Layer  Teknologi  
+Frontend  React (Vite) + TypeScript, TailwindCSS, React Query/TanStack Query untuk data 
+fetching & caching, Zustand/Redux untuk state cart  
+Backend  Node.js + Express + TypeScript, layered architecture (Controller ΓåÆ Service ΓåÆ 
+Repository)  
+ORM & Database  Sequelize (PostgreSQL) ΓÇö mendukung transaction & row -level locking untuk 
+stock reservation  
+Authentication  JWT (access + refresh token), bcrypt untuk hashing password  
+Queue / Background Job  Redis + BullMQ ΓÇö untuk email async, release reservasi stok yang expired, 
+generate invoice  
+File/Object Storage  Google Cloud Storage / local disk (dev) ΓÇö untuk gambar produk & invoice PDF  
+Payment Gateway  Midtrans Snap (Sandbox) / Xendit (Test Mode)  
+Shipping API  RajaOngkir API atau tabel tarif kustom (fallback)  
+Email Service  Nodemailer + SMTP / SendGrid (sandbox/dev mode)  
+PDF Generation  pdfkit atau Puppeteer (HTML to PDF)  
+Deployment  Docker (containerized services) + Google Cloud Platform (Cloud Run/Compute 
+Engine)  
+
+--- PAGE 10 ---
+Layer  Teknologi  
+API Documentation  Swagger/OpenAPI  
+8.2 Arsitektur Sistem (High Level)  
+Sistem menggunakan arsitektur modular monolith pada backend (dengan pemisahan domain per modul: auth, 
+product, cart, order, payment, shipping, coupon, notification) agar mudah dikembangkan lebih lanjut menjadi 
+microservices bila diperlukan.  
+ΓÇó Client (React S PA) Γåö REST API (Express) ΓÇö komunikasi via HTTPS/JSON, autentikasi via Bearer JWT.  
+ΓÇó Express API Γåö PostgreSQL (via Sequelize) ΓÇö untuk data transaksional utama.  
+ΓÇó Express API Γåö Redis ΓÇö untuk cache, session refresh token blacklist, dan job queue (BullMQ).  
+ΓÇó Backgro und Worker (BullMQ consumer) ΓÇö menangani: pengiriman email, pembuatan invoice PDF, 
+pelepasan stok reservasi yang expired (cron/delayed job).  
+ΓÇó Express API Γåö Payment Gateway Sandbox ΓÇö request create transaction & menerima webhook callback.  
+ΓÇó Express API Γåö Shipp ing API ΓÇö request ongkir real -time saat checkout.  
+8.3 Modul Backend (Domain -Driven Folder Structure)  
+ΓÇó modules/auth ΓÇö register, login, refresh token, verifikasi email, reset password  
+ΓÇó modules/product ΓÇö produk, kategori, varian, review/rating  
+ΓÇó modules/inventory ΓÇö stock ledger, reservasi stok, stock opname  
+ΓÇó modules/cart ΓÇö cart & wishlist  
+ΓÇó modules/order ΓÇö order, order item, order status history  
+ΓÇó modules/coupon ΓÇö kupon/voucher & validasi  
+ΓÇó modules/shipping ΓÇö kalkulasi ongkir, integrasi kurir  
+ΓÇó modules/payment ΓÇö integrasi payment gateway, webhook handler  
+ΓÇó modules/notification ΓÇö email service & template  
+ΓÇó modules/admin ΓÇö dashboard, laporan, manajemen customer  
+ΓÇó common/ ΓÇö middleware (auth, validasi, error handler), utils, config  
+9. Skema Database (ERD R ingkas)  
+Berikut adalah entitas utama beserta relasi kuncinya. Skema dirancang menormalisasi data transaksional sambil 
+tetap efisien untuk query katalog.  
+9.1 Entitas Utama  
+Tabel  Kolom Kunci  Relasi  
+users  id, name, email, password_hash, phone, role, is_active  1:N ke orders, addresses, 
+reviews, cart  
+addresses  id, user_id, label, recipient, phone, city, province, 
+postal_code, is_default  N:1 ke users  
+categories  id, parent_id, name, slug, is_active, sort_order  self-referencing (parent -child)  
+products  id, category_id, name, slug, description, price, weight, 
+is_active  N:1 ke categories; 1:N ke 
+product_variants, 
+product_images, reviews  
+product_variants  id, product_id, sku, name (size/color), price_adjustment  N:1 ke products; 1:1 ke 
+inventories  
+
+--- PAGE 11 ---
+Tabel  Kolom Kunci  Relasi  
+inventories  id, variant_id, stock_available, stock_reserved, 
+stock_sold, low_stock_threshold  1:1 ke product_variants  
+stock_ledgers  id, variant_id, type (in/out/reserve/release), quantity, 
+reference_id, note  N:1 ke product_variants  
+carts / cart_items  id, user_id / cart_id, variant_id, quantity  N:1 ke users, product_variants  
+wishlists  id, user_id, product_id  N:1 ke users, products  
+coupons  id, code, type, value, min_purchase, quota, 
+quota_per_user, start_date, end_date  1:N ke coupon_usages  
+orders  id, user_id, order_number, status, subtotal, discount, 
+shipping_cost, total, coupon_id, address_id  N:1 ke users, addresses, 
+coupons; 1:N ke order_items  
+order_items  id, order_id, variant_id, product_name_snapshot, 
+price_snapshot, quantity, subtotal  N:1 ke orders, 
+product_variants  
+order_status_histories  id, order_id, status, note, changed_by, created_at  N:1 ke orders  
+payments  id, order_id, gateway, method, status, gross_amount, 
+transaction_id, paid_at  1:1 ke orders  
+shipments  id, order_id, courier, service, tracking_number, 
+shipping_cost, status  1:1 ke orders  
+reviews  id, product_id, user_id, order_item_id, rating, comment, 
+created_at  N:1 ke products, users, 
+order_items  
+invoices  id, order_id, invoice_number, file_url, generated_at  1:1 ke orders  
+email_logs  id, user_id, type, status, sent_at  N:1 ke users  
+9.2 Catatan Desain Data Penting  
+ΓÇó order_items menyimpan snapshot nama & harga produk saat transaksi (bukan referensi langsung ke harga 
+produk saat ini) agar riwayat pesanan tidak berubah jika harga produk kemudian diedit admin.  
+ΓÇó inventories memisahkan stock_a vailable, stock_reserved, dan stock_sold agar logika reservasi stok (bagian 
+6.1) dapat dihitung tanpa mengubah stok fisik sampai pembayaran dikonfirmasi.  
+ΓÇó stock_ledgers berfungsi sebagai audit trail seluruh pergerakan stok ΓÇö memudahkan tracing jika terjadi 
+selisih stok.  
+10. Ringkasan API Endpoints  
+10.1 Public / Customer  
+Method  Endpoint  Deskripsi  
+POST  /api/auth/register  Registrasi customer baru  
+POST  /api/auth/login  Login & terima access/refresh token  
+POST  /api/auth/refresh  Perbarui access token  
+GET /api/products  List produk (search, filter, pagination)  
+GET /api/products/:slug  Detail produk  
+GET /api/categories  List kategori (hierarkis)  
+GET/POST/PUT/DELETE  /api/cart  Kelola isi cart  
+GET/POST/DELETE  /api/wishlist  Kelola wishlist  
+POST  /api/checkout/reserve  Buat order & reservasi stok  
+POST  /api/checkout/apply -coupon  Validasi & terapkan kupon  
+POST  /api/checkout/shipping -cost Hitung ongkir  
+POST  /api/checkout/pay  Buat transaksi ke payment gateway  
+POST  /api/payment/webhook  Callback dari payment gateway (server -to-
+server)  
+GET /api/orders  Riwayat pesanan customer  
+
+--- PAGE 12 ---
+Method  Endpoint  Deskripsi  
+GET /api/orders/:id  Detail pesanan + status timeline  
+GET /api/orders/:id/invoice  Unduh invoice PDF  
+POST  /api/reviews  Kirim review & rating (verified purchase)  
+10.2 Admin  
+Method  Endpoint  Deskripsi  
+CRUD  /api/admin/products  Kelola produk & varian  
+CRUD  /api/admin/categories  Kelola kategori  
+GET/PUT  /api/admin/inventory  Kelola stok & stock opname  
+GET /api/admin/orders  List & filter seluruh pesanan  
+PUT /api/admin/orders/:id/status  Update status pesanan (mengikuti state machine)  
+CRUD  /api/admin/coupons  Kelola kupon/voucher  
+GET /api/admin/customers  List & detail pelanggan  
+PUT /api/admin/customers/:id/status  Aktifkan/blokir akun pelanggan  
+GET /api/admin/dashboard/summary  KPI ringkasan (revenue, orders, AOV)  
+GET /api/admin/dashboard/sales -chart  Data grafik penjualan per periode  
+11. Roadmap Pengembangan  
+Fase Fokus  Estimasi  
+Fase 1  Setup project, auth, database schema, product & category CRUD  1ΓÇô2 minggu  
+Fase 2  Cart, wishlist, search & filter, product detail + review  1 minggu  
+Fase 3  Checkout flow: stock reservation, coupon, shipping calculation  1.5ΓÇô2 minggu  
+Fase 4  Integrasi payment gateway sandbox + webhook + order state 
+machine  1.5 minggu  
+Fase 5  Invoice PDF generation + email notification (queue -based)  1 minggu  
+Fase 6  Admin dashboard: order management, customer management, 
+sales dashboard  1.5 minggu  
+Fase 7  Testing menyeluruh (termasuk race condition stok), polish UI, 
+deployment  1 minggu  
+12. Risiko & Asumsi  
+12.1 Risiko  
+ΓÇó Race condition pada stock reservation jika tidak ditangani dengan transaction lock yang tepat ΓåÆ mitigasi: 
+gunakan SELECT ... FOR UPDATE / optimistic locking dengan version column.  
+ΓÇó Webhook payment gateway terlambat/duplikat ΓåÆ  mitigasi: idempotency key & verifikasi signature.  
+ΓÇó Kompleksitas kalkulasi kupon + ongkir + stok secara bersamaan berpotensi menimbulkan bug edge -case ΓåÆ 
+mitigasi: unit test khusus untuk service checkout.  
+12.2 Asumsi  
+ΓÇó Payment gateway & shipping API yang digun akan menyediakan mode sandbox/test yang gratis untuk 
+keperluan pengembangan/demo.  
+ΓÇó Skala data yang ditangani adalah skala portfolio/demo, bukan skala enterprise dengan jutaan produk.  
+ΓÇó Deployment awal cukup pada satu region GCP tanpa kebutuhan multi -region.  
+
+--- PAGE 13 ---
+13. Strategi Pengujian (Testing Strategy)  
+Bagian ini melengkapi roadmap Fase 7 dengan cakupan pengujian yang konkret, khususnya untuk area business 
+logic kompleks yang rawan bug edge -case.  
+13.1 Unit Testing  
+ΓÇó Service layer (checkout, coupon validation, shippi ng calculation, stock reservation) diuji terpisah dari 
+controller menggunakan Jest.  
+ΓÇó Target coverage minimum 70% untuk modules/order, modules/inventory, dan modules/coupon karena 
+berisi business logic kritis.  
+ΓÇó Mocking pada dependency eksternal (payment gateway, shipping API, email service) agar unit test tidak 
+bergantung pada layanan pihak ketiga.  
+13.2 Integration Testing  
+ΓÇó Pengujian end -to-end pada alur checkout: reserve stock -> apply coupon -> calculate shipping -> create 
+payment -> webhook callback -> order status update.  
+ΓÇó Pengujian menggunakan test database terpisah (bukan production/dev database) dengan seed data yang 
+direset setiap test run.  
+ΓÇó Verifikasi webhook idempotency: mengirim payload webhook duplikat dan memastikan order tidak 
+diproses dua kali.  
+13.3 Concurrency & Load Testing  
+ΓÇó Simulasi multiple concurrent checkout request pada produk dengan stok terbatas (misal stok 5, 20 request 
+bersamaan) untuk memverifikasi tidak terjadi overselling.  
+ΓÇó Load testing pada endpoint /api/checkout/* dan /api/payment/ webhook menggunakan k6 atau Artillery 
+untuk mengukur response time di bawah beban.  
+ΓÇó Pengujian khusus race condition pada kuota kupon (lihat 15) dengan concurrent request menggunakan 
+kode kupon yang sama.  
+13.4 Acceptance Testing  
+ΓÇó Setiap fitur pada bagian 4 da n 5 memiliki acceptance criteria (lihat bagian 17) yang diverifikasi manual atau 
+melalui automated E2E test (Playwright/Cypress) sebelum dianggap selesai.  
+ΓÇó UAT (User Acceptance Testing) dilakukan di akhir Fase 6 dengan skenario end -to-end dari sisi customer  dan 
+admin.  
+14. Alur Refund & Pembatalan Detail  
+Melengkapi bagian 5.4 dengan detail teknis proses refund yang belum dijabarkan sebelumnya.  
+14.1 Jenis Pembatalan  
+ΓÇó Pembatalan oleh customer: hanya diizinkan selagi status masih 'pending_payment' (belum dibayar)  - tidak 
+memerlukan proses refund karena belum ada pembayaran masuk.  
+ΓÇó Pembatalan oleh admin setelah status 'paid' atau 'processing': memerlukan proses refund ke customer 
+melalui payment gateway.  
+14.2 Alur Refund  
+ΓÇó Admin mengajukan refund melalui admin panel d engan memilih order dan alasan pembatalan (stok habis, 
+kesalahan input, permintaan customer, dll).  
+ΓÇó Sistem memanggil Refund API dari payment gateway sandbox (Midtrans/Xendit) dengan jumlah penuh atau 
+sebagian (partial refund).  
+
+--- PAGE 14 ---
+ΓÇó Status order berubah menjadi ' cancelled' hanya setelah refund dikonfirmasi berhasil oleh gateway (bukan 
+langsung saat admin submit).  
+ΓÇó Stok yang sudah dikurangi permanen (status 'paid' ke atas) dikembalikan otomatis ke stock_available saat 
+refund dikonfirmasi.  
+ΓÇó SLA refund: sistem menampil kan estimasi 3 -7 hari kerja (mengikuti kebijakan payment gateway) dan 
+mengirim email notifikasi saat refund diajukan maupun selesai.  
+ΓÇó Refund tercatat pada tabel terpisah (refunds) dengan referensi ke payments dan orders untuk audit trail 
+keuangan.  
+15. Penan ganan Konkurensi pada Kupon  
+Bagian 6.1 menjelaskan locking untuk stok, namun kuota kupon (total maupun per user) memiliki risiko race 
+condition yang sama dan perlu penanganan serupa.  
+ΓÇó Validasi dan pengurangan kuota kupon dilakukan dalam transaction yang sam a dengan reservasi stok, 
+menggunakan row -level lock (SELECT ... FOR UPDATE) pada baris kupon terkait.  
+ΓÇó Kuota per user divalidasi dengan menghitung jumlah baris pada coupon_usages milik user tersebut di dalam 
+transaction yang sama, mencegah double -submit dar i multiple tab/device.  
+ΓÇó Jika kuota kupon habis di tengah proses checkout (setelah reservasi stok berhasil), sistem melepas reservasi 
+stok yang sudah dibuat dan mengembalikan error yang jelas ke customer.  
+ΓÇó Optimistic locking (version column) menjadi alternatif jika volume checkout tinggi dan row -level lock 
+dianggap terlalu membatasi throughput.  
+16. Tambahan Operasional (Konfigurasi, Rate Limiting, API Versioning)  
+16.1 Environment & Configuration Management  
+ΓÇó Tiga environment terpisah: development, staging, dan production, masing -masing dengan konfigurasi 
+database, Redis, dan kredensial payment gateway/shipping API sendiri.  
+ΓÇó Environment variable dikelola melalui .env (development) dan secret manager (contoh: Google Secret 
+Manager) untuk staging/produc tion - kredensial tidak pernah disimpan di repository.  
+ΓÇó Payment gateway dan shipping API selalu menggunakan mode sandbox/test di seluruh environment non -
+production.  
+16.2 Rate Limiting (Detail)  
+ΓÇó Endpoint auth (/api/auth/login, /api/auth/register): maksimum 5 request/menit per IP untuk mencegah 
+brute -force.  
+ΓÇó Endpoint checkout (/api/checkout/*): maksimum 10 request/menit per user untuk mencegah abuse pada 
+reservasi stok.  
+ΓÇó Endpoint webhook payment: tidak dibatasi rate limit standar, namun divalidasi melalui signatu re 
+verification agar hanya menerima request dari payment gateway resmi.  
+ΓÇó Implementasi menggunakan middleware (contoh: express -rate-limit dengan Redis store) agar konsisten di 
+multiple instance saat di -scale horizontal.  
+16.3 API Versioning  
+ΓÇó Seluruh endpoint p ada bagian 10 menggunakan prefix /api/v1/ untuk mengakomodasi perubahan breaking 
+di masa depan tanpa mengganggu klien yang sudah ada.  
+ΓÇó Dokumentasi Swagger/OpenAPI mengikuti versi yang sama dan di -generate ulang setiap ada perubahan 
+kontrak API.  
+
+--- PAGE 15 ---
+16.4 Job Ret ry Policy  
+ΓÇó Job pada BullMQ (email, invoice generation, release reservasi stok) menggunakan retry otomatis dengan 
+exponential backoff (contoh: 3x percobaan, delay 5s/15s/60s).  
+ΓÇó Job yang gagal setelah seluruh percobaan retry dipindahkan ke dead -letter queue da n memicu alert ke 
+admin/developer untuk penanganan manual.  
+ΓÇó Redis down tidak boleh memblokir API utama - operasi checkout tetap berjalan dengan flag 'pending job' 
+yang diproses ulang saat Redis kembali tersedia.  
+17. Contoh Acceptance Criteria per Fitur Utam a 
+Ringkasan AC untuk fitur -fitur inti sebagai acuan pengujian dan Definition of Done. AC lengkap untuk seluruh 
+fitur sebaiknya dikembangkan lebih lanjut oleh tim QA/dev saat breakdown ke user story.  
+Stock Reservation  
+ΓÇó GIVEN stok produk tersedia 5 unit, WHEN  10 customer checkout produk yang sama secara bersamaan, 
+THEN maksimum hanya 5 reservasi yang berhasil dan sisanya menerima pesan stok habis.  
+ΓÇó GIVEN reservasi dibuat, WHEN 15 menit berlalu tanpa pembayaran, THEN stok otomatis kembali ke 
+stock_available.  
+Coupon Validation  
+ΓÇó GIVEN kupon dengan kuota per user 1, WHEN user yang sama mencoba apply kupon dua kali pada order 
+berbeda, THEN percobaan kedua ditolak dengan pesan kuota habis.  
+ΓÇó GIVEN kupon sudah kadaluarsa, WHEN customer memasukkan kode kupon tersebut, THEN  sistem menolak 
+dengan pesan error yang jelas.  
+Order State Machine  
+ΓÇó GIVEN order berstatus 'delivered', WHEN admin mencoba mengubah status ke 'pending_payment', THEN 
+sistem menolak perubahan karena bukan transisi valid.  
+ΓÇó GIVEN webhook payment diterima dua kali dengan transaction_id sama, WHEN diproses, THEN order hanya 
+diperbarui satu kali (idempotent).  
+Invoice PDF  
+ΓÇó GIVEN order berubah status menjadi 'paid', WHEN proses generate invoice berjalan, THEN file PDF tersedia 
+untuk diunduh dalam waktu kurang dari 3  detik.  
+
